@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rose Day Surprise for Meera</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, #ffcccc, #ff9999);
+            color: #d63384;
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+        }
+        h1 {
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        .garden {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .rose {
+            width: 80px;
+            height: 80px;
+            background: url('https://i.imgur.com/4Z8Z8Z8.png') no-repeat center; /* Simple rose image */
+            background-size: cover;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: transform 0.3s;
+        }
+        .rose:hover {
+            transform: scale(1.1);
+        }
+        .message {
+            font-size: 1.2em;
+            margin: 10px 0;
+            opacity: 0;
+            transition: opacity 1s;
+        }
+        .reveal {
+            opacity: 1;
+        }
+        #finalWish {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-top: 20px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>Happy Rose Day, Meera! 🌹</h1>
+    <p>गुलाबों पर क्लिक करें और मेरी दिल की बातें जानें। हर गुलाब एक पंखुड़ी है मेरे प्यार की!</p>
+    
+    <div class="garden">
+        <div class="rose" onclick="revealMessage(1)"></div>
+        <div class="rose" onclick="revealMessage(2)"></div>
+        <div class="rose" onclick="revealMessage(3)"></div>
+        <div class="rose" onclick="revealMessage(4)"></div>
+        <div class="rose" onclick="revealMessage(5)"></div>
+    </div>
+    
+    <div id="message1" class="message">तुम मेरे बाग की सबसे खूबसूरत फूल हो। 🌸</div>
+    <div id= "message2" class="message">तुम्हारी मुस्कान हजारों गुलाबों से भी ज्यादा चमकती है। 😊</div>
+    <div id="message3" class="message">मैं तुमसे बहुत प्यार करता हूँ, शब्दों से ज्यादा। ❤️</div>
+    <div id="message4" class="message">तुम्हारे साथ हर दिन एक नया सफर है, फूलों से भरा। 🌹</div>
+    <div id="message5" class="message">तुम मेरी हमेशा हो, मेरा गुलाब, मेरा सब कुछ। 💕</div>
+    
+    <div id="finalWish">
+        <p>सर्वप्राइज! तुमने मेरा दिल खोल दिया। क्या तुम हमेशा मेरी वेलेंटाइन बनोगी? मैं तुमसे अनंत प्यार करता हूँ, मीरा! फ्रॉम मिन 💖</p>
+    </div>
+    
+    <script>
+        let clickedCount = 0;
+        function revealMessage(num) {
+            const msg = document.getElementById('message' + num);
+            if (!msg.classList.contains('reveal')) {
+                msg.classList.add('reveal');
+                clickedCount++;
+                if (clickedCount === 5) {
+                    setTimeout(() => {
+                        document.getElementById('finalWish').style.display = 'block';
+                    }, 1000);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
+
